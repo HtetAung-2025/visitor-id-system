@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { categories } from "@/lib/story-data.mjs";
 import {
-  describeQuizResults,
   quizCategories,
   quizQuestions,
   type QuizOption,
 } from "./id-quiz";
-import { FLOWER_VIEWBOX, buildFlowerInnerSvg } from "./flower-svg";
+import { VisitorProfile } from "./visitor-profile";
 import styles from "./page.module.css";
 
 const pendingKey = "kakushin:pending";
@@ -38,18 +37,6 @@ function FlowerRow() {
         </g>
       ))}
     </svg>
-  );
-}
-
-function ResultFlower({ picks }: { picks: Record<string, string> }) {
-  return (
-    <svg
-      className={styles.resultFlower}
-      viewBox={FLOWER_VIEWBOX}
-      role="img"
-      aria-label="花のイラスト"
-      dangerouslySetInnerHTML={{ __html: buildFlowerInnerSvg(picks) }}
-    />
   );
 }
 
@@ -290,11 +277,16 @@ export default function Home() {
   }
 
   if (screen === "qr") {
+    const scanUrl = new URL(
+      `/id/${encodeURIComponent(createdVisit.code)}`,
+      window.location.origin
+    ).toString();
+
     return (
       <main className={styles.qrScreen}>
         <h1>{name}さんのID</h1>
         <div ref={qrRef} className={styles.qrCodeContainer} aria-label="Visitor ID QRコード">
-          <QRCodeSVG value={createdVisit.code} size={480} level="H" includeMargin />
+          <QRCodeSVG value={scanUrl} size={480} level="H" includeMargin />
         </div>
         <p>QRコードをカメラにかざしてください。</p>
         <p className={styles.visitorCode}>ID: {createdVisit?.code}</p>
@@ -309,58 +301,36 @@ export default function Home() {
     );
   }
 
-  const results = describeQuizResults(picks);
-
   return (
-    <main className={styles.resultScreen}>
-      <h1 className={styles.resultPageTitle}>{name}さんのID</h1>
-      <div className={styles.resultLayout}>
-        <div className={styles.flowerWrap}>
-          <ResultFlower picks={picks} />
-        </div>
-        <section className={styles.resultContent} aria-label="診断結果">
-          <p className={styles.eyebrow}>花言葉</p>
-          <h2 className={styles.resultTitle}>
-            {createdVisit?.hanakotaba || (busy ? "花を咲かせています…" : "あなたらしい花")}
-          </h2>
-          <p className={styles.resultDescription}>
-            {name}さんは、「{results[0].label}」を原動力に、「{results[1].label}」に興味を持つ人。
-          </p>
-          <dl className={styles.traitList}>
-            {results.map((result) => (
-              <div key={result.id} className={styles.traitRow}>
-                <dt>{result.category}</dt>
-                <span aria-hidden="true" />
-                <dd>{result.label}</dd>
-              </div>
-            ))}
-          </dl>
-          <form className={styles.resultActions} onSubmit={submit}>
-            {feedback && <p className={styles.feedback} role="alert">{feedback}</p>}
-            <button
-              className={styles.qrAction}
-              type="submit"
-              disabled={count !== categories.length || !name.trim() || busy || !createdVisit}
-            >
-              <span>{busy ? "IDを作成しています" : "QRコードを表示する"}</span>
-              <span className={styles.arrowCircle} aria-hidden="true">→</span>
-            </button>
-            {feedback && (
-              <button
-                className={styles.textButton}
-                type="button"
-                disabled={busy}
-                onClick={() => void prepare(picks)}
-              >
-                IDをもう一度作る
-              </button>
-            )}
-            <button className={styles.textButton} type="button" disabled={busy} onClick={back}>
-              ← 回答に戻る
-            </button>
-          </form>
-        </section>
-      </div>
-    </main>
+    <VisitorProfile
+      name={name}
+      picks={picks}
+      hanakotoba={createdVisit?.hanakotaba || (busy ? "花を咲かせています…" : "あなたらしい花")}
+    >
+      <form className={styles.resultActions} onSubmit={submit}>
+        {feedback && <p className={styles.feedback} role="alert">{feedback}</p>}
+        <button
+          className={styles.qrAction}
+          type="submit"
+          disabled={count !== categories.length || !name.trim() || busy || !createdVisit}
+        >
+          <span>{busy ? "IDを作成しています" : "QRコードを表示する"}</span>
+          <span className={styles.arrowCircle} aria-hidden="true">→</span>
+        </button>
+        {feedback && (
+          <button
+            className={styles.textButton}
+            type="button"
+            disabled={busy}
+            onClick={() => void prepare(picks)}
+          >
+            IDをもう一度作る
+          </button>
+        )}
+        <button className={styles.textButton} type="button" disabled={busy} onClick={back}>
+          ← 回答に戻る
+        </button>
+      </form>
+    </VisitorProfile>
   );
 }
