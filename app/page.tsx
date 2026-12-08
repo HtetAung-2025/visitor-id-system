@@ -9,7 +9,7 @@ import {
   quizQuestions,
   type QuizOption,
 } from "./id-quiz";
-import { flowerParts, pickToPart } from "./flower-parts";
+import { FLOWER_VIEWBOX, buildFlowerInnerSvg } from "./flower-svg";
 import styles from "./page.module.css";
 
 const pendingKey = "kakushin:pending";
@@ -42,43 +42,14 @@ function FlowerRow() {
 }
 
 function ResultFlower({ picks }: { picks: Record<string, string> }) {
-  const coreId = pickToPart.motivation[picks.motivation as keyof typeof pickToPart.motivation] ?? "a-1";
-  const leafId = pickToPart.interest[picks.interest as keyof typeof pickToPart.interest] ?? "b-1";
-  const stemId = pickToPart.action[picks.action as keyof typeof pickToPart.action] ?? "c-1";
-  const petalId = pickToPart.quality[picks.quality as keyof typeof pickToPart.quality] ?? "d-1";
-
-  const core = flowerParts[coreId];
-  const leaf = flowerParts[leafId];
-  const stem = flowerParts[stemId];
-  const petal = flowerParts[petalId];
-
-  const cx = 280;
-  const cy = 260;
-
   return (
     <svg
       className={styles.resultFlower}
-      viewBox="0 0 560 660"
+      viewBox={FLOWER_VIEWBOX}
       role="img"
       aria-label="花のイラスト"
-    >
-      <g
-        transform={`translate(${cx - stem.width / 2} ${cy})`}
-        dangerouslySetInnerHTML={{ __html: stem.body }}
-      />
-      <g
-        transform={`translate(${cx - leaf.width / 2} ${470 - leaf.height / 2})`}
-        dangerouslySetInnerHTML={{ __html: leaf.body }}
-      />
-      <g
-        transform={`translate(${cx - petal.width / 2} ${cy - petal.height / 2})`}
-        dangerouslySetInnerHTML={{ __html: petal.body }}
-      />
-      <g
-        transform={`translate(${cx - core.width / 2} ${cy - core.height / 2})`}
-        dangerouslySetInnerHTML={{ __html: core.body }}
-      />
-    </svg>
+      dangerouslySetInnerHTML={{ __html: buildFlowerInnerSvg(picks) }}
+    />
   );
 }
 
