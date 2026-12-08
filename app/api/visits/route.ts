@@ -26,16 +26,6 @@ type VisitRow = {
   created_at: string;
 };
 
-class HanakotobaGenerationError extends Error {
-  constructor(
-    message: string,
-    readonly status: number
-  ) {
-    super(message);
-    this.name = "HanakotobaGenerationError";
-  }
-}
-
 class SupabaseOperationError extends Error {
   constructor(message: string) {
     super(message);
@@ -66,29 +56,60 @@ function generateVisitorCode(): string {
   return code;
 }
 
+const fallbackMotives: Record<string, string> = {
+  inquiry: "未知をひらく",
+  expression: "想いを彩る",
+  emotion: "心を揺らす",
+  empathy: "気持ちに寄り添う",
+  creation: "未来をかたどる",
+  contribution: "誰かを支える",
+  aspiration: "憧れを追う",
+};
+
+const fallbackInterests: Record<string, string> = {
+  people: "まなざしの",
+  aesthetics: "美意識の",
+  technology: "知性の",
+  story: "物語の",
+  future: "希望の",
+};
+
+const fallbackQualities: Record<string, string> = {
+  ideas: "しなやかな挑戦",
+  insight: "柔らかな調和",
+  design: "揺るがぬ誠実",
+  expression: "静かな継続",
+  realization: "温かな共感",
+  refinement: "凛とした先導",
+};
+
+function generateFallbackHanakotoba(selections: Record<string, string>): string {
+  const motive = fallbackMotives[selections.motivation] ?? "あなたらしく咲く";
+  const interest = fallbackInterests[selections.interest] ?? "静かな";
+  const quality = fallbackQualities[selections.quality] ?? "ひとひらの花";
+  return `${motive}${interest}${quality}`;
+}
+
 async function generateHanakotoba(selections: Record<string, string>): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
   if (!apiKey) {
-    throw new HanakotobaGenerationError(
-      "GEMINI_API_KEY is missing. Add it to .env.local and restart the server.",
-      503
-    );
+    console.warn("GEMINI_API_KEY is missing; using local hanakotoba fallback.");
+    return generateFallbackHanakotoba(selections);
   }
 
   const profile = categories
     .map(({ id, label, choices }) => {
       const selectedChoice = choices.find(([key]) => key === selections[id]);
       if (!selectedChoice) {
-        throw new Error(`Missing selected choice for ${id}.`);
+        return `${label}: ${selections[id] ?? ""}`;
       }
       return `${label}: ${selectedChoice[1]}`;
     })
     .join("\n");
 
-  let response: Response;
   try {
-    response = await fetch(
+    const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: "POST",
@@ -120,39 +141,33 @@ async function generateHanakotoba(selections: Record<string, string>): Promise<s
           },
         }),
         cache: "no-store",
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(8000),
       }
     );
+
+    if (!response.ok) {
+      console.warn(`Gemini request failed with status ${response.status}; using local hanakotoba fallback.`);
+      return generateFallbackHanakotoba(selections);
+    }
+
+    const data: GeminiGenerateContentResponse = await response.json();
+    const text = data.candidates?.[0]?.content?.parts
+      ?.map((part) => part.text ?? "")
+      .join("")
+      .trim()
+      .replace(/^["「『]|["」』]$/g, "")
+      .trim();
+
+    if (!text) {
+      console.warn("Gemini returned an empty phrase; using local hanakotoba fallback.");
+      return generateFallbackHanakotoba(selections);
+    }
+
+    return text;
   } catch (error) {
-    console.error("Gemini request failed:", error);
-    throw new HanakotobaGenerationError(
-      "Could not connect to Gemini. Check your network and try again.",
-      502
-    );
+    console.warn("Gemini request failed; using local hanakotoba fallback.", error);
+    return generateFallbackHanakotoba(selections);
   }
-
-  if (!response.ok) {
-    console.error(`Gemini request failed with status ${response.status}.`);
-    throw new HanakotobaGenerationError(
-      "Gemini could not generate the flower phrase. Check your API key and try again.",
-      502
-    );
-  }
-
-  const data: GeminiGenerateContentResponse = await response.json();
-  const text = data.candidates?.[0]?.content?.parts
-    ?.map((part) => part.text ?? "")
-    .join("")
-    .trim();
-
-  if (!text) {
-    throw new HanakotobaGenerationError(
-      "Gemini returned an empty flower phrase. Please try again.",
-      502
-    );
-  }
-
-  return text.replace(/^["「『]|["」』]$/g, "").trim();
 }
 
 export async function POST(request: NextRequest) {
@@ -242,9 +257,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ visit: toVisit(insertedVisit) }, { status: 200 });
   } catch (error) {
     console.error("Error creating visit:", error);
-    if (error instanceof HanakotobaGenerationError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
-    }
     if (error instanceof SupabaseConfigurationError) {
       return NextResponse.json({ error: error.message }, { status: 503 });
     }
