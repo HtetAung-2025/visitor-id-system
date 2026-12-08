@@ -7,10 +7,10 @@ export type QuizQuestion = { category: QuizCategory; prompt: string; options: Qu
 export const quizCategories: QuizCategory[] = ["motivation", "interest", "action", "quality"];
 export const quizQuestions: Record<string, QuizQuestion> = {
   "motivation-1": {
-    category: "motivation", prompt: "何かを始めるきっかけは？", options: [
-      { label: "「これ気になる！」", next: "motivation-a" },
-      { label: "「あの人に見せたい！」", next: "motivation-b" },
-      { label: "「こうなったらいいのに！」", next: "motivation-c" }
+    category: "motivation", prompt: "「よし、やろう」と思うのは、どんなとき？", options: [
+      { label: "「これ、気になる！」と思ったとき", next: "motivation-a" },
+      { label: "「あの人に見せたい」「喜ばせたい」と思ったとき", next: "motivation-b" },
+      { label: "「こうなったらいいのに」と思ったとき", result: "aspiration" }
     ]
   },
   "motivation-a": {
@@ -23,14 +23,8 @@ export const quizQuestions: Record<string, QuizQuestion> = {
   "motivation-b": {
     category: "motivation", prompt: "誰かのためにやったとき、いちばん嬉しいのは？", options: [
       { label: "相手が思わず「うわっ」と声を上げたとき", result: "emotion" },
-      { label: "「それ、わかる」と笑い合えたとき", result: "empathy" },
+      { label: "「それ、わかる！」と笑い合えたとき", result: "empathy" },
       { label: "「助かった、ありがとう」と言われたとき", result: "contribution" }
-    ]
-  },
-  "motivation-c": {
-    category: "motivation", prompt: "心に残っているのは？", options: [
-      { label: "「なんでこうなんだろう」と引っかかった出来事", result: "change" },
-      { label: "「かっこいいな」と見とれた誰かの姿", result: "aspiration" }
     ]
   },
   "interest-1": {

@@ -9,6 +9,7 @@ import {
   quizQuestions,
   type QuizOption,
 } from "./id-quiz";
+import { flowerParts, pickToPart } from "./flower-parts";
 import styles from "./page.module.css";
 
 const pendingKey = "kakushin:pending";
@@ -40,29 +41,43 @@ function FlowerRow() {
   );
 }
 
-function ResultFlower() {
+function ResultFlower({ picks }: { picks: Record<string, string> }) {
+  const coreId = pickToPart.motivation[picks.motivation as keyof typeof pickToPart.motivation] ?? "a-1";
+  const leafId = pickToPart.interest[picks.interest as keyof typeof pickToPart.interest] ?? "b-1";
+  const stemId = pickToPart.action[picks.action as keyof typeof pickToPart.action] ?? "c-1";
+  const petalId = pickToPart.quality[picks.quality as keyof typeof pickToPart.quality] ?? "d-1";
+
+  const core = flowerParts[coreId];
+  const leaf = flowerParts[leafId];
+  const stem = flowerParts[stemId];
+  const petal = flowerParts[petalId];
+
+  const cx = 280;
+  const cy = 260;
+
   return (
     <svg
       className={styles.resultFlower}
-      viewBox="0 0 460 570"
+      viewBox="0 0 560 660"
       role="img"
       aria-label="花のイラスト"
     >
-      <path d="M230 280 L230 560 L205 560 L205 280Z" fill="#17665f" />
-      <path d="M210 480 C130 405 78 450 110 500 C136 542 185 550 223 520Z" fill="#2b9f99" />
-      <path d="M230 400 C300 325 360 365 330 420 C306 460 260 470 225 445Z" fill="#2b9f99" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
-        <ellipse
-          key={angle}
-          cx="230"
-          cy="205"
-          rx="39"
-          ry="112"
-          fill="#ffd5a1"
-          transform={`rotate(${angle} 230 280)`}
-        />
-      ))}
-      <circle cx="230" cy="280" r="43" fill="#00b6b2" />
+      <g
+        transform={`translate(${cx - stem.width / 2} ${cy})`}
+        dangerouslySetInnerHTML={{ __html: stem.body }}
+      />
+      <g
+        transform={`translate(${cx - leaf.width / 2} ${470 - leaf.height / 2})`}
+        dangerouslySetInnerHTML={{ __html: leaf.body }}
+      />
+      <g
+        transform={`translate(${cx - petal.width / 2} ${cy - petal.height / 2})`}
+        dangerouslySetInnerHTML={{ __html: petal.body }}
+      />
+      <g
+        transform={`translate(${cx - core.width / 2} ${cy - core.height / 2})`}
+        dangerouslySetInnerHTML={{ __html: core.body }}
+      />
     </svg>
   );
 }
@@ -330,7 +345,7 @@ export default function Home() {
       <h1 className={styles.resultPageTitle}>{name}さんのID</h1>
       <div className={styles.resultLayout}>
         <div className={styles.flowerWrap}>
-          <ResultFlower />
+          <ResultFlower picks={picks} />
         </div>
         <section className={styles.resultContent} aria-label="診断結果">
           <p className={styles.eyebrow}>花言葉</p>
