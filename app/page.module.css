@@ -1,0 +1,562 @@
+.openingScreen,
+.nameScreen,
+.questionScreen,
+.qrScreen,
+.resultScreen {
+  min-height: 100vh;
+  background: #fff;
+  color: #080808;
+}
+
+.openingScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 5.5vh 0 44px;
+}
+
+.flowerRow {
+  display: block;
+  width: 100%;
+  height: min(43vh, 390px);
+  min-height: 230px;
+  flex: 0 0 auto;
+}
+
+.openingCopy {
+  width: min(92%, 760px);
+  margin: clamp(24px, 7vh, 68px) auto 0;
+  text-align: center;
+}
+
+.openingCopy h1 {
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.openingCopy p {
+  margin: 22px 0 42px;
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 600;
+  line-height: 1.9;
+}
+
+.primaryButton {
+  display: block;
+  width: min(100%, 450px);
+  min-height: 76px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 12px;
+  background: #dedede;
+  color: #111;
+  font: inherit;
+  font-size: 23px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #cfcfcf;
+  transform: translateY(-1px);
+}
+
+.nameScreen {
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+.nameForm {
+  display: flex;
+  width: min(100%, 455px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 30px;
+}
+
+.nameForm label {
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: clamp(25px, 3.5vw, 36px);
+  font-weight: 700;
+}
+
+.nameForm input {
+  width: 100%;
+  height: 78px;
+  padding: 0 22px;
+  border: 1px solid #555;
+  border-radius: 16px;
+  background: #f7f7f7;
+  color: #111;
+  font: inherit;
+  font-size: 22px;
+}
+
+.nameForm input::placeholder {
+  color: #b8b8b8;
+}
+
+.nameForm input:focus {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.nameForm .primaryButton {
+  width: min(100%, 450px);
+  margin-top: 40px;
+}
+
+.textButton {
+  align-self: center;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: #555;
+  font: inherit;
+  font-size: 15px;
+}
+
+.textButton:hover:not(:disabled) {
+  color: #111;
+  text-decoration: underline;
+}
+
+.questionScreen {
+  display: flex;
+  justify-content: center;
+  padding: 6vh 24px 40px;
+}
+
+.questionInner {
+  width: min(100%, 780px);
+  text-align: center;
+}
+
+.progressTrack {
+  height: 15px;
+  margin: 0 10px 54px;
+  background: #dedede;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  background: #080808;
+  transition: width 200ms ease;
+}
+
+.questionNumber {
+  margin: 0 0 46px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.questionInner h1 {
+  min-height: 72px;
+  margin: 0 0 66px;
+  font-size: clamp(24px, 3.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.optionList {
+  display: flex;
+  width: min(100%, 540px);
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 auto 24px;
+}
+
+.optionButton {
+  min-height: 106px;
+  padding: 20px 24px;
+  border: 1px solid #555;
+  border-radius: 17px;
+  background: #fff;
+  color: #080808;
+  font: inherit;
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.optionButton:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.resultScreen {
+  padding: 38px clamp(22px, 4.5vw, 64px) 28px;
+}
+
+.resultPageTitle {
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 700;
+}
+
+.resultLayout {
+  display: grid;
+  width: min(100%, 1160px);
+  min-height: calc(100vh - 105px);
+  grid-template-columns: minmax(300px, 1fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 100px);
+  margin: 0 auto;
+}
+
+.flowerWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+}
+
+.resultFlower {
+  display: block;
+  width: min(100%, 460px);
+  max-height: 68vh;
+}
+
+.resultContent {
+  align-self: center;
+  padding: 24px 0 16px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.resultTitle {
+  max-width: 580px;
+  margin: 0 0 18px;
+  font-size: clamp(30px, 4vw, 50px);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.resultDescription {
+  max-width: 500px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.9;
+}
+
+.traitList {
+  display: grid;
+  gap: 22px;
+  margin: 76px 0 56px;
+}
+
+.traitRow {
+  display: grid;
+  grid-template-columns: max-content minmax(30px, 1fr) minmax(130px, max-content);
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.traitRow dt {
+  font-weight: 700;
+}
+
+.traitRow > span {
+  height: 1px;
+  background: #777;
+}
+
+.traitRow dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.resultActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.qrAction {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #080808;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.qrAction:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.arrowCircle {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #dedede;
+  font-size: 25px;
+  font-weight: 400;
+  transition: background 150ms ease;
+}
+
+.qrAction:hover:not(:disabled) .arrowCircle {
+  background: #c9c9c9;
+}
+
+.feedback {
+  width: 100%;
+  margin: 0;
+  color: #a32020;
+  font-size: 14px;
+  text-align: right;
+}
+
+.qrScreen {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 38px 24px;
+  text-align: center;
+}
+
+.qrScreen h1 {
+  align-self: flex-start;
+  font-size: clamp(25px, 3vw, 32px);
+}
+
+.qrCodeContainer {
+  display: grid;
+  width: min(58vw, 480px);
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 7vh auto 24px;
+  background: #fff;
+}
+
+.qrCodeContainer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qrScreen > p:not(.visitorCode) {
+  margin: 0;
+  font-size: clamp(17px, 2.3vw, 23px);
+  font-weight: 600;
+}
+
+.visitorCode {
+  margin: 16px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.saveFeedback {
+  margin: 8px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.saveButton {
+  width: min(100%, 450px);
+  min-height: 64px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 12px;
+  background: #dedede;
+  color: #111;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.saveButton:hover {
+  background: #cfcfcf;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .openingScreen {
+    justify-content: center;
+    padding: 30px 0;
+  }
+
+  .flowerRow {
+    height: 31vh;
+    min-height: 180px;
+  }
+
+  .openingCopy {
+    margin-top: 35px;
+  }
+
+  .openingCopy p {
+    margin: 18px 0 30px;
+  }
+
+  .primaryButton {
+    min-height: 64px;
+    font-size: 20px;
+  }
+
+  .nameForm {
+    gap: 22px;
+  }
+
+  .nameForm input {
+    height: 68px;
+    font-size: 18px;
+  }
+
+  .nameForm .primaryButton {
+    margin-top: 22px;
+  }
+
+  .questionScreen {
+    padding: 34px 20px;
+  }
+
+  .progressTrack {
+    height: 10px;
+    margin: 0 0 38px;
+  }
+
+  .questionNumber {
+    margin-bottom: 30px;
+    font-size: 23px;
+  }
+
+  .questionInner h1 {
+    min-height: auto;
+    margin-bottom: 42px;
+  }
+
+  .optionButton {
+    min-height: 82px;
+    padding: 16px;
+  }
+
+  .resultScreen {
+    padding: 26px 22px;
+  }
+
+  .resultLayout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .flowerWrap {
+    min-height: 300px;
+    max-height: 42vh;
+  }
+
+  .resultFlower {
+    width: min(70%, 300px);
+    max-height: 40vh;
+  }
+
+  .resultContent {
+    padding: 12px 0;
+  }
+
+  .traitList {
+    gap: 16px;
+    margin: 40px 0 32px;
+  }
+
+  .traitRow {
+    grid-template-columns: max-content minmax(20px, 1fr) minmax(120px, max-content);
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .traitRow dd {
+    font-size: 13px;
+  }
+
+  .qrScreen {
+    padding: 26px 22px;
+  }
+
+  .qrPlaceholder {
+    width: min(78vw, 420px);
+  }
+}
+
+@media (max-height: 700px) {
+  .openingScreen {
+    padding: 18px 0 24px;
+  }
+
+  .flowerRow {
+    height: min(34vh, 300px);
+    min-height: 160px;
+  }
+
+  .openingCopy {
+    margin-top: 20px;
+  }
+
+  .openingCopy p {
+    margin: 14px 0 20px;
+  }
+
+  .primaryButton {
+    min-height: 58px;
+  }
+
+  .questionScreen {
+    padding-top: 3vh;
+  }
+
+  .progressTrack {
+    margin-bottom: 24px;
+  }
+
+  .questionNumber {
+    margin-bottom: 20px;
+  }
+
+  .questionInner h1 {
+    margin-bottom: 32px;
+  }
+
+  .optionButton {
+    min-height: 68px;
+  }
+
+  .optionList {
+    gap: 10px;
+  }
+
+  .qrCodeContainer {
+    width: min(48vh, 360px);
+    margin-top: 4vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .progressTrack span,
+  .optionButton,
+  .arrowCircle {
+    transition: none;
+  }
+}
