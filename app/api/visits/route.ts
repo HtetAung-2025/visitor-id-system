@@ -87,7 +87,7 @@ function generateFallbackHanakotoba(selections: Record<string, string>): string 
   const motive = fallbackMotives[selections.motivation] ?? "あなたらしく咲く";
   const interest = fallbackInterests[selections.interest] ?? "静かな";
   const quality = fallbackQualities[selections.quality] ?? "ひとひらの花";
-  return `${motive}${interest}${quality}`;
+  return `[花言葉]\n${motive}${interest}${quality}\n\n[この花が表す人]\n${interest}、${quality}を大切にしながら歩む人`;
 }
 
 async function generateHanakotoba(selections: Record<string, string>): Promise<string> {
@@ -121,7 +121,7 @@ async function generateHanakotoba(selections: Record<string, string>): Promise<s
           system_instruction: {
             parts: [
               {
-                text: "あなたは日本語の詩人です。診断プロフィールから、その人らしさを表す短い花言葉風のフレーズを作ってください。",
+                text: "あなたは、人の個性を植物の花言葉のように美しい日本語へ翻訳する詩人です。4つの要素を自然に組み合わせ、本人が前向きに受け止められる言葉を作ってください。",
               },
             ],
           },
@@ -129,7 +129,7 @@ async function generateHanakotoba(selections: Record<string, string>): Promise<s
             {
               parts: [
                 {
-                  text: `次の診断プロフィールをもとに、12〜24文字程度の日本語のフレーズを1つだけ作ってください。説明、前置き、引用符は付けないでください。\n\n${profile}`,
+                  text: `あなたは、人の内面にある個性や魅力を、植物の「花言葉」のように瑞々しく美しい言葉へ翻訳する詩人です。次の4つのエレメント（原動力・興味関心・思考行動パターン・持ち味）を掛け合わせ、その人らしさを象徴する架空の花言葉と、その花が表す人物像を作成してください。4つを単語として列挙せず、意味を自然に溶け込ませてください。\n\n花言葉は、4つのエレメントが重なって生まれる、その人の在り方や行動が浮かぶ短いフレーズにしてください。10〜15文字程度を目安にし、少し詩的で親しみやすく、情景や人柄が伝わる言葉にしてください。人物像は、4つすべてを反映した30〜50文字程度の肯定的な一文にし、必ず「〜な人」という形で終えてください。日常的で柔らかな日本語を使い、風、光、歩幅、まなざし、声、日常の仕草が浮かぶ表現にしてください。「情熱」「革新」「調和」のような硬い熟語、ビジネス用語、自己啓発のような表現、大げさな称賛、誰にでも当てはまる抽象表現は避けてください。\n\n入力情報:\n${profile}\n\n余計な解説、エレメントの説明、生成過程、引用符は出力しないでください。必ず次の形式だけで返してください。\n\n[花言葉]\n花言葉のフレーズ\n\n[この花が表す人]\n人物像を表す一文`,
                 },
               ],
             },
