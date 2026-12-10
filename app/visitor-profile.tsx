@@ -27,7 +27,8 @@ export function VisitorProfile({
   children?: ReactNode;
 }) {
   const results = describeQuizResults(picks);
-  const phrase = hanakotoba.match(/\[花言葉\]\s*([\s\S]*?)(?=\n\s*\[この花が表す人\]|$)/)?.[1]?.trim() || hanakotoba;
+  const phrase = hanakotoba.match(/\[花言葉\]\s*([\s\S]*?)(?=\n\s*\[この花が表す人\]|$)/)?.[1]?.trim()
+    || (!hanakotoba.includes("[") ? hanakotoba.trim() : "あなたらしい花");
   const personDescription = hanakotoba.match(/\[この花が表す人\]\s*([\s\S]*)/)?.[1]?.trim();
 
   return (

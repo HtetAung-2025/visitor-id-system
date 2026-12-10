@@ -99,6 +99,12 @@ function generateFallbackHanakotoba(selections: Record<string, string>): string 
   return `[花言葉]\n${motive}${interest}${quality}\n\n[この花が表す人]\n${interest}、${quality}を大切にしながら歩む人`;
 }
 
+function isValidHanakotoba(text: string): boolean {
+  const phrase = text.match(/\[花言葉\]\s*([\s\S]*?)(?=\n\s*\[この花が表す人\]|$)/)?.[1]?.trim();
+  const person = text.match(/\[この花が表す人\]\s*([\s\S]*)/)?.[1]?.trim();
+  return Boolean(phrase && phrase !== "[花言葉]" && person && person !== "[この花が表す人]");
+}
+
 async function generateHanakotoba(selections: Record<string, string>): Promise<string> {
   // This profile has a fixed editorial result so the published example remains exact.
   if (
@@ -177,7 +183,7 @@ async function generateHanakotoba(selections: Record<string, string>): Promise<s
       .replace(/^["「『]|["」』]$/g, "")
       .trim();
 
-    if (!text) {
+    if (!text || !isValidHanakotoba(text)) {
       console.warn("Gemini returned an empty phrase; using local hanakotoba fallback.");
       return generateFallbackHanakotoba(selections);
     }
