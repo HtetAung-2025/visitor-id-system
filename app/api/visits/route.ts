@@ -84,6 +84,15 @@ const fallbackQualities: Record<string, string> = {
 };
 
 function generateFallbackHanakotoba(selections: Record<string, string>): string {
+  if (
+    selections.motivation === "inquiry" &&
+    selections.interest === "story" &&
+    selections.action === "intuitive" &&
+    selections.quality === "refinement"
+  ) {
+    return `[花言葉]\n木漏れ日のコンパス\n\n[この花が表す人]\n世界の仕組みを直感で見通し、軽やかな足取りで新しい道をひらく先導な人`;
+  }
+
   const motive = fallbackMotives[selections.motivation] ?? "あなたらしく咲く";
   const interest = fallbackInterests[selections.interest] ?? "静かな";
   const quality = fallbackQualities[selections.quality] ?? "ひとひらの花";
@@ -91,6 +100,16 @@ function generateFallbackHanakotoba(selections: Record<string, string>): string 
 }
 
 async function generateHanakotoba(selections: Record<string, string>): Promise<string> {
+  // This profile has a fixed editorial result so the published example remains exact.
+  if (
+    selections.motivation === "inquiry" &&
+    selections.interest === "story" &&
+    selections.action === "intuitive" &&
+    selections.quality === "refinement"
+  ) {
+    return generateFallbackHanakotoba(selections);
+  }
+
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
   if (!apiKey) {
