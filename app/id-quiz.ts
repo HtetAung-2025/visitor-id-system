@@ -7,82 +7,84 @@ export type QuizQuestion = { category: QuizCategory; prompt: string; options: Qu
 export const quizCategories: QuizCategory[] = ["motivation", "interest", "action", "quality"];
 export const quizQuestions: Record<string, QuizQuestion> = {
   "motivation-1": {
-    category: "motivation", prompt: "「よし、やろう」と思うのは、どんなとき？", options: [
-      { label: "「これ、気になる！」と思ったとき", next: "motivation-a" },
-      { label: "「あの人に見せたい」「喜ばせたい」と思ったとき", next: "motivation-b" },
-      { label: "「こうなったらいいのに」と思ったとき", result: "aspiration" }
+    category: "motivation", prompt: "やる気のスイッチが入るのは、どんなとき？", options: [
+      { label: "「あの人みたいになりたい！」", result: "aspiration" },
+      { label: "「これ、気になる！」", next: "motivation-a" },
+      { label: "「誰かを喜ばせたい！」", next: "motivation-b" }
     ]
   },
   "motivation-a": {
-    category: "motivation", prompt: "休みの日、時間を忘れてやっているのは？", options: [
-      { label: "気になったことを、とことん調べている", result: "inquiry" },
-      { label: "絵・文章・服などで、自分らしさを出している", result: "expression" },
-      { label: "思いついたものを、ゼロから形にしている", result: "creation" }
+    category: "motivation", prompt: "ワクワクするのは、どんな瞬間？", options: [
+      { label: "知らなかったことが、分かった瞬間", result: "inquiry" },
+      { label: "自分の気持ちや好みを、思いきり出せた瞬間", result: "expression" },
+      { label: "頭の中のアイデアが、形になった瞬間", result: "creation" }
     ]
   },
   "motivation-b": {
     category: "motivation", prompt: "誰かのためにやったとき、いちばん嬉しいのは？", options: [
-      { label: "相手が思わず「うわっ」と声を上げたとき", result: "emotion" },
+      { label: "相手が思わず「お〜」と声を上げたとき", result: "emotion" },
       { label: "「それ、わかる！」と笑い合えたとき", result: "empathy" },
       { label: "「助かった、ありがとう」と言われたとき", result: "contribution" }
     ]
   },
   "interest-1": {
-    category: "interest", prompt: "気づくと、頭の中で始まっているのは？", options: [
-      { label: "「素敵だな」「あの人、いま何を思ってるんだろう」", next: "interest-a" },
-      { label: "「これ、どうなってるんだろう」", result: "technology" },
-      { label: "「これ、いつからあるんだろう」「この先どうなるんだろう」", next: "interest-c" }
+    category: "interest", prompt: "つい気になってしまうのは？", options: [
+      { label: "友達や、周りの人たちのこと", result: "people" },
+      { label: "ものの見た目", result: "aesthetics" },
+      { label: "ものの中身や、成り立ち", next: "interest-a" }
     ]
   },
   "interest-a": {
-    category: "interest", prompt: "思わず見てしまうのは？", options: [
-      { label: "しぐさや表情", result: "people" },
-      { label: "色やバランス、全体の空気", result: "aesthetics" }
+    category: "interest", prompt: "どれが気になる？", options: [
+      { label: "「これ、どうなってるんだろう？」", result: "technology" },
+      { label: "「これ、どうやってできたんだろう？」", result: "story" },
+      { label: "「これ、どうなっていくんだろう？」", result: "future" }
     ]
   },
   "interest-c": {
-    category: "interest", prompt: "どちらの方が気になる？", options: [
-      { label: "「昔はどうだったんだろう」", result: "story" },
-      { label: "「10年後はどうなってるんだろう」", result: "future" }
+    category: "interest", prompt: "どれが気になる？", options: [
+      { label: "「これ、どうなってるんだろう？」", result: "technology" },
+      { label: "「これ、どうやってできたんだろう？」", result: "story" },
+      { label: "「これ、どうなっていくんだろう？」", result: "future" }
     ]
   },
   "action-1": {
-    category: "action", prompt: "新しいことが決まった日の朝、あなたは？", options: [
-      { label: "もう手を動かしている", result: "intuitive" },
-      { label: "誰かにLINEしている", result: "dialogue" },
-      { label: "ノートやメモを開いている", next: "action-c" }
+    category: "action", prompt: "新しいことを始めるとき、やりがちなのは？", options: [
+      { label: "すぐに手を動かす", result: "intuitive" },
+      { label: "誰かに意見を聞く", result: "dialogue" },
+      { label: "ノートやメモを開く", next: "action-c" }
     ]
   },
   "action-c": {
     category: "action", prompt: "ノートに最初に書くのは？", options: [
       { label: "集めた情報や数字の一覧", result: "analytical" },
-      { label: "頭の中の考え。", result: "observant" },
+      { label: "頭の中の考え", result: "observant" },
       { label: "日付つきの予定表", result: "structured" }
     ]
   },
   "quality-1": {
     category: "quality", prompt: "友達に言われやすいのは？", options: [
       { label: "「行動力あるよね」", next: "quality-a" },
-      { label: "「合わせ上手だよね」", next: "quality-b" },
-      { label: "「ブレないよね」", next: "quality-c" }
+      { label: "「気が利くよね」", next: "quality-b" },
+      { label: "「真面目だよね」", next: "quality-c" }
     ]
   },
   "quality-a": {
     category: "quality", prompt: "「行動力あるよね」と言われるのは？", options: [
-      { label: "初めてのことに、ひとりでも飛び込んだとき", result: "ideas" },
-      { label: "「こっちだよ」と声をかけて、みんながついてきたとき", result: "refinement" }
+      { label: "初めてのことに飛び込んだとき", result: "ideas" },
+      { label: "先頭に立って、みんなを引っ張ったとき", result: "refinement" }
     ]
   },
   "quality-b": {
-    category: "quality", prompt: "「合わせ上手」と言われるのは？", options: [
-      { label: "予定が急に変わっても、慌てずに動けたとき", result: "insight" },
-      { label: "落ち込んでいる人の隣に、自然といるとき", result: "realization" }
+    category: "quality", prompt: "「気が利くよね」と言われるのは？", options: [
+      { label: "急なお願いに、さっと動いたとき", result: "insight" },
+      { label: "相手の様子に気づいて、声をかけたとき", result: "realization" }
     ]
   },
   "quality-c": {
-    category: "quality", prompt: "「ブレない」と言われるのは？", options: [
-      { label: "「あの人は、一度言ったら必ずやってくれる」", result: "design" },
-      { label: "「あの人、毎日ずっと続けてるよね」", result: "expression" }
+    category: "quality", prompt: "「真面目だよね」と言われるのは？", options: [
+      { label: "決めたことを最後までやり抜いたとき", result: "design" },
+      { label: "ひとつのことを、長く続けているとき", result: "expression" }
     ]
   }
 };
