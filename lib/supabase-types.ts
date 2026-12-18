@@ -7,6 +7,12 @@ export type Database = {
           code: string;
           creation_key: string;
           selections: Record<string, string>;
+          question_answers: Array<{
+            questionId: string;
+            category: string;
+            question: string;
+            answer: string;
+          }>;
           revision: number;
           visitor_name: string;
           hanakotaba: string;
@@ -18,6 +24,12 @@ export type Database = {
           code: string;
           creation_key: string;
           selections: Record<string, string>;
+          question_answers?: Array<{
+            questionId: string;
+            category: string;
+            question: string;
+            answer: string;
+          }>;
           revision?: number;
           visitor_name?: string;
           hanakotaba: string;
@@ -29,6 +41,12 @@ export type Database = {
           code?: string;
           creation_key?: string;
           selections?: Record<string, string>;
+          question_answers?: Array<{
+            questionId: string;
+            category: string;
+            question: string;
+            answer: string;
+          }>;
           revision?: number;
           visitor_name?: string;
           hanakotaba?: string;

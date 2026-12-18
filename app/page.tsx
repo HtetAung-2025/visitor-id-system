@@ -42,7 +42,11 @@ function FlowerRow() {
 
 export default function Home() {
   const [screen, setScreen] = useState<"opening" | "name" | "question" | "review" | "qr">("opening");
-  const [history, setHistory] = useState<{ question: string; picks: Record<string, string> }[]>([
+  const [history, setHistory] = useState<{
+    question: string;
+    picks: Record<string, string>;
+    answer?: { questionId: string; category: string; question: string; answer: string };
+  }[]>([
     { question: "motivation-1", picks: {} },
   ]);
   const [picks, setPicks] = useState<Record<string, string>>({});
@@ -75,18 +79,37 @@ export default function Home() {
     setCreatedVisit(null);
     setFeedback("");
 
+    const answered = {
+      questionId: current.question,
+      category: question.category,
+      question: question.prompt,
+      answer: option.label,
+    };
+
     if (option.next) {
-      setHistory((previous) => [...previous, { question: option.next, picks: nextPicks }]);
+      setHistory((previous) => [
+        ...previous.slice(0, -1),
+        { ...current, picks: nextPicks, answer: answered },
+        { question: option.next, picks: nextPicks },
+      ]);
       return;
     }
 
     const nextCategory = quizCategories[quizCategories.indexOf(question.category) + 1];
     if (nextCategory) {
-      setHistory((previous) => [...previous, { question: `${nextCategory}-1`, picks: nextPicks }]);
+      setHistory((previous) => [
+        ...previous.slice(0, -1),
+        { ...current, picks: nextPicks, answer: answered },
+        { question: `${nextCategory}-1`, picks: nextPicks },
+      ]);
     } else {
+      setHistory((previous) => [
+        ...previous.slice(0, -1),
+        { ...current, picks: nextPicks, answer: answered },
+      ]);
       setPicks(nextPicks);
       setScreen("review");
-      void prepare(nextPicks);
+      void prepare(nextPicks, [...history.slice(0, -1), { ...current, picks: nextPicks, answer: answered }]);
     }
   }
 
@@ -103,7 +126,10 @@ export default function Home() {
     }
   }
 
-  async function prepare(selections: Record<string, string>) {
+  async function prepare(
+    selections: Record<string, string>,
+    answerHistory = history,
+  ) {
     if (busy || !name.trim()) return;
     setBusy(true);
     setFeedback("");
@@ -113,7 +139,12 @@ export default function Home() {
       const response = await fetch("/api/visits", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ selections, name, requestKey }),
+        body: JSON.stringify({
+          selections,
+          questionAnswers: answerHistory.flatMap((entry) => entry.answer ? [entry.answer] : []),
+          name,
+          requestKey,
+        }),
       });
 
       const data = await response.json();

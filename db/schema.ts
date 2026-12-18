@@ -5,6 +5,7 @@ export const visits = sqliteTable("visits", {
   code: text("code").notNull().unique(),
   creationKey: text("creation_key").notNull().unique(),
   selections: text("selections").notNull(),
+  questionAnswers: text("question_answers").notNull().default("[]"),
   revision: integer("revision").notNull().default(0),
   visitorName: text("visitor_name").notNull().default("来場者"),
   hanakotaba: text("hanakotaba"),

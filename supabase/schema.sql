@@ -12,6 +12,7 @@ create table if not exists public."visitor_ID" (
   code text not null unique,
   creation_key text not null unique,
   selections jsonb not null,
+  question_answers jsonb not null default '[]'::jsonb,
   revision integer not null default 0,
   visitor_name text not null default '来場者',
   hanakotaba text not null,
@@ -20,6 +21,9 @@ create table if not exists public."visitor_ID" (
 );
 
 alter table public."visitor_ID" enable row level security;
+
+alter table public."visitor_ID"
+  add column if not exists question_answers jsonb not null default '[]'::jsonb;
 
 grant usage on schema public to service_role;
 grant select, insert, update, delete on table public."visitor_ID" to service_role;

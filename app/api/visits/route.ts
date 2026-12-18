@@ -19,11 +19,19 @@ type VisitRow = {
   code: string;
   creation_key: string;
   selections: Record<string, string>;
+  question_answers: QuestionAnswer[];
   revision: number;
   visitor_name: string;
   hanakotaba: string;
   flowers: string;
   created_at: string;
+};
+
+type QuestionAnswer = {
+  questionId: string;
+  category: string;
+  question: string;
+  answer: string;
 };
 
 class SupabaseOperationError extends Error {
@@ -39,6 +47,7 @@ function toVisit(row: VisitRow) {
     code: row.code,
     creationKey: row.creation_key,
     selections: row.selections,
+    questionAnswers: row.question_answers,
     visitorName: row.visitor_name,
     hanakotaba: row.hanakotaba,
     flowers: row.flowers,
@@ -198,7 +207,7 @@ async function generateHanakotoba(selections: Record<string, string>): Promise<s
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { selections, name, requestKey } = body;
+    const { selections, questionAnswers, name, requestKey } = body;
 
     // Validate inputs
     if (!validSelections(selections)) {
@@ -206,6 +215,13 @@ export async function POST(request: NextRequest) {
         { error: "Invalid selections" },
         { status: 400 }
       );
+    }
+
+    if (!Array.isArray(questionAnswers) || questionAnswers.some((item) =>
+      !item || typeof item.questionId !== "string" || typeof item.category !== "string" ||
+      typeof item.question !== "string" || typeof item.answer !== "string"
+    )) {
+      return NextResponse.json({ error: "Invalid question answers" }, { status: 400 });
     }
 
     if (!name || typeof name !== "string" || name.trim().length === 0) {
@@ -251,6 +267,7 @@ export async function POST(request: NextRequest) {
         code,
         creation_key: requestKey,
         selections,
+        question_answers: questionAnswers,
         visitor_name: name.trim(),
         hanakotaba,
         flowers,
