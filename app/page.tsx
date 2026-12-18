@@ -81,7 +81,7 @@ export default function Home() {
 
     const answered = {
       questionId: current.question,
-      category: question.category,
+      category: categories.find((item) => item.id === question.category)?.label ?? question.category,
       question: question.prompt,
       answer: option.label,
     };
